@@ -31,6 +31,14 @@ Independent OpenClaw skill for authorized red team assessments, controlled adver
 | REVIEW | Isolation, approvals and provider configuration |
 | REPORT | Evidence, remediation and retest criteria |
 
+## Arsenal Kit review
+
+[Six-control worksheet and coverage limits](references/arsenal.md) · Read-only · No additional credentials
+
+Supply redacted records or a dashboard screenshot. Try “Compare the approval log with the execution log and show which decisions lack evidence.” For costs, provide task counters, caps and provider rates.
+
+The review checks six policy categories, correlates decisions with execution records, separates task usage from dashboard totals and tracks remediation. It never installs upstream tools or changes ARTEX settings. The worksheet lists excluded components.
+
 ## Workflow
 
 ```mermaid

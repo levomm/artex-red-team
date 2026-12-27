@@ -1,10 +1,14 @@
 ---
 name: artex-red-team
-description: Plan authorized red team assessments, analyze attack surfaces, coordinate controlled adversary simulations, triage security findings, and produce evidence-based reports using ARTEX or OpenClaw.
+description: Plan authorized red team assessments, analyze attack surfaces, coordinate controlled adversary simulations, triage security findings, and produce evidence-based reports using ARTEX or OpenClaw. Review Arsenal Kit approval controls, dashboard screenshots, audit records and token costs.
 ---
 # ARTEX Red Team
 
 ![ARTEX RED TEAM](https://raw.githubusercontent.com/levomm/artex-red-team/main/1798377470133.jpg)
+
+## Read-only audit mode
+
+For dashboard, approval, budget, incident or Arsenal Kit reviews, use [the safeguard review](references/arsenal.md) before considering any other workflow. Stay in read-only mode for the entire review. Skip task assignment and live validation. Use the six-control worksheet for full audits and give one evidence-backed next step for a single screenshot. Report configured rules separately from observed enforcement. If the reference is unavailable, state the limitation and do not infer compliance.
 
 ## Operating workflow
 1. Establish assessment scope, asset ownership, permitted methods, time window and stop conditions. Record exclusions.

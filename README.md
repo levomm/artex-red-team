@@ -16,6 +16,22 @@
 
 ---
 
+## Offline Arsenal Kit checks
+
+Use the bundled [Python CLI](scripts/artex_audit.py) for requested checks of a supplied local file. Requires Python 3.9+ with no external packages. Run from the skill folder.
+
+```sh
+python3 scripts/artex_audit.py selftest
+python3 scripts/artex_audit.py secrets < report.txt
+python3 scripts/artex_audit.py rules < rules.json
+```
+
+Pass one authorized UTF-8 file up to 2 MB via stdin. Never execute input or interpolate untrusted paths into commands. Use secrets for text and rules for a JSON array or an object containing a rules array. Skip active workflows. If local execution is unavailable, state that checks were not run.
+
+Exit 0 means no alerts, 1 means review the JSON results, 2 means invalid input. Report only line numbers and categories or rule status and changed fields. Flag the 500-alert cap. Pattern checks can miss secrets or flag examples. Compare six named definitions including priorities, matching criteria, actions and timeouts. Extra rules and display messages are ignored. Matching configuration cannot prove enforcement.
+
+The CLI adapts 11 secret patterns and six policy definitions from [ARTEX Arsenal Kit](https://github.com/JoasASantos/artex-arsenal-kit). MIT notice included in source.
+
 ## Mission
 
 Independent OpenClaw skill for authorized red team assessments, controlled adversary simulation, threat modeling, evidence triage and ARTEX agent coordination.

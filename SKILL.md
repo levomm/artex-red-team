@@ -4,6 +4,8 @@ description: Plan authorized red team assessments, analyze attack surfaces, coor
 ---
 # ARTEX Red Team
 
+![ARTEX RED TEAM](https://raw.githubusercontent.com/levomm/artex-red-team/main/1798377470133.jpg)
+
 ## Operating workflow
 1. Establish assessment scope, asset ownership, permitted methods, time window and stop conditions. Record exclusions.
 2. Inventory approved assets and review existing architecture, configuration and security telemetry. Distinguish observed facts from hypotheses.

@@ -1,3 +1,5 @@
+![ARTEX RED TEAM](1798377470133.jpg)
+
 <div align="center">
 
 # ARTEX // RED TEAM

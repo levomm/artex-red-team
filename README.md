@@ -65,7 +65,12 @@ The review checks six policy categories, correlates decisions with execution rec
 
 ## System architecture
 
+[![ARTEX operator, agents, approval decisions and offline reporting](assets/system-architecture.webp)](assets/system-architecture.webp)
+
 ARTEX produces the records. The OpenClaw skill reviews files supplied by the operator. The local Python checks have no live connection to ARTEX.
+
+<details>
+<summary>View detailed architecture and data sources</summary>
 
 ```mermaid
 flowchart TD
@@ -99,6 +104,8 @@ flowchart TD
   style platform fill:#151419,stroke:#90333b,color:#ffffff
   style local fill:#151419,stroke:#90333b,color:#ffffff
 ```
+
+</details>
 
 ## Workflow
 

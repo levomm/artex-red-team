@@ -10,11 +10,32 @@
 ![ARTEX](https://img.shields.io/badge/ARTEX-v2.2-171717?style=for-the-badge)
 ![GitHub](https://img.shields.io/github/last-commit/levomm/artex-red-team?style=for-the-badge&color=B91C1C)
 
+![Python](https://img.shields.io/badge/Python-3.9%2B-72212B?style=for-the-badge)
+
 [SKILL](SKILL.md) · [REVIEW CHECKLIST](references/review.md) · [REPORT TEMPLATE](references/report.md)
 
 </div>
 
 ---
+
+## Mission
+
+Independent OpenClaw skill for authorized red team assessments, controlled adversary simulation, threat modeling, evidence triage and ARTEX agent coordination.
+
+![Capabilities](assets/capabilities.webp)
+
+## Capabilities
+
+| Module | Purpose |
+| --- | --- |
+| SCOPE | Authorization, asset inventory and exclusions |
+| MODEL | Threat modeling and assessment objectives |
+| VALIDATE | Controlled, non-destructive lab validation |
+| ORCHESTRATE | Bounded worker tasks and resource budgets |
+| REVIEW | Isolation, approvals and provider configuration |
+| REPORT | Evidence, remediation and retest criteria |
+
+![Arsenal Kit](assets/arsenal.webp)
 
 ## Offline Arsenal Kit checks
 
@@ -32,21 +53,6 @@ Exit 0 means no alerts, 1 means review the JSON results, 2 means invalid input. 
 
 The CLI adapts 11 secret patterns and six policy definitions from [ARTEX Arsenal Kit](https://github.com/JoasASantos/artex-arsenal-kit). MIT notice included in source.
 
-## Mission
-
-Independent OpenClaw skill for authorized red team assessments, controlled adversary simulation, threat modeling, evidence triage and ARTEX agent coordination.
-
-## Capabilities
-
-| Module | Purpose |
-| --- | --- |
-| SCOPE | Authorization, asset inventory and exclusions |
-| MODEL | Threat modeling and assessment objectives |
-| VALIDATE | Controlled, non-destructive lab validation |
-| ORCHESTRATE | Bounded worker tasks and resource budgets |
-| REVIEW | Isolation, approvals and provider configuration |
-| REPORT | Evidence, remediation and retest criteria |
-
 ## Arsenal Kit review
 
 [Six-control worksheet and coverage limits](references/arsenal.md) · Read-only · No additional credentials
@@ -54,6 +60,8 @@ Independent OpenClaw skill for authorized red team assessments, controlled adver
 Supply redacted records or a dashboard screenshot. Try “Compare the approval log with the execution log and show which decisions lack evidence.” For costs, provide task counters, caps and provider rates.
 
 The review checks six policy categories, correlates decisions with execution records, separates task usage from dashboard totals and tracks remediation. It never installs upstream tools or changes ARTEX settings. The worksheet lists excluded components.
+
+![System architecture](assets/architecture.webp)
 
 ## Workflow
 
@@ -67,6 +75,18 @@ flowchart TD
  E --> G[Evidence correlation]
  G --> H[Remediation report]
 ```
+
+![Evidence and reporting](assets/evidence.webp)
+
+## Evidence and reporting
+
+Use the [report template](references/report.md) to link observations to redacted evidence. Record severity and confidence separately. Assign a remediation owner and specify what would demonstrate closure.
+
+| Input | Output |
+| --- | --- |
+| Local file | Line numbers and alert categories |
+| Rules export | Missing, duplicate or changed controls |
+| Approval and execution records | Decision timeline and unresolved conflicts |
 
 ## ClawHub import
 
@@ -83,6 +103,8 @@ Select the root [SKILL.md](SKILL.md) in the GitHub import interface.
 - [SKILL.md](SKILL.md) — operating workflow
 - [references/review.md](references/review.md) — deployment checklist
 - [references/report.md](references/report.md) — assessment report
+- [Offline audit CLI](scripts/artex_audit.py)
+- [Social preview](assets/social-preview.jpg)
 
 ## Security
 
@@ -91,3 +113,5 @@ Authorized environments only. No private manual, credentials or customer evidenc
 ---
 
 <div align="center"><b>ARTEX RED TEAM</b> · Independent community skill · <a href="https://github.com/levomm">levomm</a></div>
+
+![OSX01 — We attack what they can reach.](assets/osx01.webp)

@@ -63,6 +63,43 @@ The review checks six policy categories, correlates decisions with execution rec
 
 ![System architecture](assets/architecture.webp)
 
+## System architecture
+
+ARTEX produces the records. The OpenClaw skill reviews files supplied by the operator. The local Python checks have no live connection to ARTEX.
+
+```mermaid
+flowchart TD
+  subgraph platform["ARTEX · runtime"]
+    direction TB
+    P["Planner"] --> M["Main agent"]
+    M --> W["Workers"]
+    W --> G{"Approval gates"}
+    G -->|Allowed| X["Tool execution"]
+    G -->|Held or denied| A["Approval records"]
+    X --> L["Execution and traffic logs"]
+    W --> F["Exploration graph and findings"]
+  end
+  A --> E["Operator-selected evidence"]
+  L --> E
+  F --> E
+  subgraph local["OpenClaw · read-only review"]
+    direction TB
+    E --> S["ARTEX Red Team skill"]
+    T["Local text file"] --> C["Secret pattern check"]
+    J["Rules JSON"] --> D["Six-rule comparison"]
+    C -->|Line numbers and categories| S
+    D -->|Configuration differences| S
+    S --> R["Evidence and remediation report"]
+  end
+  R --> H["Human review and sign-off"]
+  classDef accent fill:#40151b,stroke:#e05858,color:#fff
+  classDef neutral fill:#1b1d23,stroke:#848995,color:#f4f4f5
+  class P,M,W,X,A,L,F,E,T,J,H neutral
+  class G,S,C,D,R accent
+  style platform fill:#151419,stroke:#90333b,color:#ffffff
+  style local fill:#151419,stroke:#90333b,color:#ffffff
+```
+
 ## Workflow
 
 ```mermaid
